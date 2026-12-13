@@ -1,0 +1,30 @@
+name: Import energy posts from MyPersonalPages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy energy posts
+        run: |
+          git clone --depth 1 https://github.com/FrancoisMarechal/MyPersonalPages.git /tmp/mpp
+          mkdir -p posts
+          cp -r /tmp/mpp/my-website/blog/01.energy/* posts/
+          # the section listing page is replaced by this repo's index.qmd
+          rm -f posts/index.qmd
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts
+          git commit -m "Import energy posts from MyPersonalPages (my-website/blog/01.energy)" || echo "nothing new to commit"
+          git push

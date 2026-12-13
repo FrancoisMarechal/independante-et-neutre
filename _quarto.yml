@@ -1,0 +1,23 @@
+project:
+  type: website
+  resources:
+    - "CNAME"
+
+website:
+  description: "Une suisse Indépendante et Neutre, comment être vraiment indépendant en utilisant nos propres ressources et neutre en émission de CO2 mais aussi en préservant la capacité des futures générations de vivre aussi bien que nous"
+  site-url: https://independante-et-neutre.ch
+  title: "Pour une Suisse Durable, Indépendante et Neutre"
+  navbar:
+    left:
+      - text: Blog
+        href: index.qmd
+    right:
+      - about.qmd
+      - icon: house
+        href: https://francoismarechal.ch
+  page-footer: |
+    Pour une Suisse Durable, Indépendante et Neutre · [francoismarechal.ch](https://francoismarechal.ch)
+
+format:
+  html:
+    theme: [yeti, custom.scss]
