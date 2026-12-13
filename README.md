@@ -28,6 +28,10 @@ Theme: `yeti` + `custom.scss` (from the local `IndependentAndNeutral` project).
    - `www` `CNAME` -> `FrancoisMarechal.github.io.`
    - Mail records (MX, SPF, DKIM, DMARC, autoconfig/autodiscover) untouched.
 
+## Status
+
+GitHub Pages: enabled, source GitHub Actions, custom domain independante-et-neutre.ch.
+
 ## First-time setup
 
 1. Run the workflow **Import energy posts from MyPersonalPages** (Actions tab -> Run workflow). It copies `my-website/blog/01.energy/*` from [FrancoisMarechal/MyPersonalPages](https://github.com/FrancoisMarechal/MyPersonalPages) into `posts/` and commits.
